@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grupo de Apoio na Sua Cidade</title>
+<meta name="description" content="Cadastre-se e faça parte do grupo de apoio da sua cidade.">
+
+<!-- Fonte: Google Fonts com fallback seguro -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!--
+  LOCAL PARA TROCAR A IMAGEM DE FUNDO:
+  Basta alterar a variável --bg-image lá no style.css (seletor :root ou .page-bg),
+  ou trocar a URL abaixo em background-image no .page-bg.
+-->
+<div class="page-bg" aria-hidden="true"></div>
+<div class="page-overlay" aria-hidden="true"></div>
+
+<main class="content">
+
+  <header class="hero">
+    <h1 class="hero-title">
+      Venha fazer parte do meu<br>
+      <span class="highlight">grupo de apoio</span> na sua cidade.
+    </h1>
+  </header>
+
+  <section class="card" aria-labelledby="form-heading">
+    <h2 id="form-heading" class="sr-only">Formulário de cadastro</h2>
+
+    <form id="signup-form" novalidate>
+
+      <!-- Nome completo -->
+      <div class="field-group">
+        <label for="nome">Nome completo</label>
+        <input
+          type="text"
+          id="nome"
+          name="nome"
+          placeholder="Seu nome"
+          autocomplete="name"
+          required
+          aria-describedby="erro-nome"
+        >
+        <span class="error-message" id="erro-nome" role="alert" aria-live="polite"></span>
+      </div>
+
+      <!-- E-mail -->
+      <div class="field-group">
+        <label for="email">E-mail</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="voce@email.com"
+          autocomplete="email"
+          required
+          aria-describedby="erro-email"
+        >
+        <span class="error-message" id="erro-email" role="alert" aria-live="polite"></span>
+      </div>
+
+      <!-- WhatsApp -->
+      <div class="field-group">
+        <label for="whatsapp">WhatsApp</label>
+        <input
+          type="tel"
+          id="whatsapp"
+          name="whatsapp"
+          placeholder="(00) 00000-0000"
+          autocomplete="tel"
+          inputmode="numeric"
+          required
+          aria-describedby="erro-whatsapp"
+        >
+        <span class="error-message" id="erro-whatsapp" role="alert" aria-live="polite"></span>
+      </div>
+
+      <!-- Estado (select customizado) -->
+      <div class="field-group">
+        <label id="label-estado" for="estado-trigger">Município</label>
+
+        <div class="custom-select" id="custom-select">
+          <button
+            type="button"
+            class="select-trigger"
+            id="estado-trigger"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-labelledby="label-estado estado-trigger"
+          >
+            <span id="estado-selecionado-texto">Selecione seu município...</span>
+            <svg class="select-arrow" width="16" height="10" viewBox="0 0 16 10" aria-hidden="true">
+              <path d="M1 1L8 8L15 1" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <ul class="select-options" id="select-options" role="listbox" tabindex="-1" aria-labelledby="label-estado" hidden>
+            <!-- opções inseridas via JavaScript -->
+          </ul>
+
+          <input type="hidden" id="estado" name="estado" required>
+          <input type="hidden" id="siglaEstado" name="siglaEstado" required>
+        </div>
+        <span class="error-message" id="erro-estado" role="alert" aria-live="polite"></span>
+      </div>
+
+      <!-- LGPD -->
+      <div class="field-group checkbox-group">
+        <label class="checkbox-label" for="lgpd">
+          <input type="checkbox" id="lgpd" name="lgpd" required aria-describedby="erro-lgpd">
+          <span class="checkbox-visual" aria-hidden="true"></span>
+          <span class="checkbox-text">
+            Li e concordo com a
+            <a href="politica-de-privacidade.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>
+            e autorizo o tratamento dos meus dados conforme a LGPD.
+          </span>
+        </label>
+        <span class="error-message" id="erro-lgpd" role="alert" aria-live="polite"></span>
+      </div>
+
+      <!-- Botão de envio -->
+      <button type="submit" class="btn-submit" id="btn-submit">
+        <span class="btn-text">ENTRE NO GRUPO!</span>
+      </button>
+
+    </form>
+  </section>
+
+  <footer class="page-footer">
+    <p>Seus dados são tratados com respeito e sigilo, conforme a LGPD.</p>
+  </footer>
+
+</main>
+
+<!-- Modal de confirmação -->
+<div class="modal-overlay" id="modal-overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <div class="modal-icon" aria-hidden="true">✓</div>
+    <h2 id="modal-title">Cadastro realizado!</h2>
+    <p id="modal-desc">Cadastro realizado com sucesso! Em breve você receberá o acesso ao grupo da sua cidade.</p>
+    <div class="modal-actions">
+      <a href="#" id="btn-acessar-grupo" class="btn-acessar-grupo" target="_blank" rel="noopener noreferrer" hidden>ACESSAR GRUPO</a>
+      <button type="button" class="btn-fechar" id="btn-fechar-modal">FECHAR</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
